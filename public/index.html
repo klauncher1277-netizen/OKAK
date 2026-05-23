@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#fbbf24">
+  <title>окак — войти</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-bg"></div>
+  <main class="auth-card">
+    <div class="logo">
+      <span class="logo-icon">🐤</span>
+      <h1>окак</h1>
+      <p class="tagline">социальная сеть в жёлтых тонах</p>
+    </div>
+
+    <p class="auth-note" id="auth-note">Войти можно с <strong>любого адреса</strong> сайта — на этом ПК, по Wi‑Fi или из интернета.</p>
+
+    <div class="site-links-box" id="site-links-box">
+      <p class="site-links-title">Адреса сайта</p>
+      <ul id="site-links-list" class="site-links-list"></ul>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="login">Вход</button>
+      <button type="button" class="tab" data-tab="register">Регистрация</button>
+    </div>
+
+    <form id="login-form" class="form active">
+      <label>
+        Логин
+        <input type="text" name="username" autocomplete="username" required placeholder="ivan_ok">
+      </label>
+      <label>
+        Пароль
+        <input type="password" name="password" autocomplete="current-password" required placeholder="••••••••">
+      </label>
+      <button type="submit" class="btn btn-primary">Войти</button>
+    </form>
+
+    <form id="register-form" class="form">
+      <label>
+        Логин
+        <input type="text" name="username" autocomplete="username" required placeholder="ivan_ok">
+      </label>
+      <label>
+        Имя в сети
+        <input type="text" name="displayName" autocomplete="name" placeholder="Иван">
+      </label>
+      <label>
+        Пароль
+        <input type="password" name="password" autocomplete="new-password" required minlength="4" placeholder="мин. 4 символа">
+      </label>
+      <button type="submit" class="btn btn-primary">Создать аккаунт</button>
+    </form>
+
+    <p id="auth-error" class="error hidden"></p>
+
+    <div class="network-info auth-network is-collapsed" id="auth-network">
+      <button type="button" class="auth-network-toggle" id="auth-network-toggle" aria-expanded="false">
+        Поделиться ссылкой с другим устройством
+      </button>
+      <div class="auth-network-body">
+        <div class="qr-wrap">
+          <img id="share-qr" class="share-qr" width="160" height="160" alt="QR-код">
+        </div>
+        <div class="share-link-row">
+          <input type="text" id="share-url-input" class="share-url-input" readonly value="загрузка...">
+          <button type="button" id="copy-share-btn" class="btn btn-primary btn-small">Копировать</button>
+        </div>
+        <p id="share-hint" class="muted network-tip hidden"></p>
+      </div>
+    </div>
+  </main>
+  <script src="/js/copy.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
