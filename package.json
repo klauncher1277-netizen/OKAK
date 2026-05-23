@@ -4,7 +4,7 @@
   "description": "Социальная сеть «окак» — регистрация и переписка",
   "main": "server.js",
   "engines": {
-    "node": ">=18"
+    "node": "22.14.0"
   },
   "scripts": {
     "start": "node server.js",
